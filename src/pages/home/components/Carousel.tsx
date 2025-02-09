@@ -3,7 +3,7 @@ import arrow from "../../../assets/Right 24px.svg";
 import animation from "./carousel.module.css";
 
 const initialImages = [
-	"/carouselImages/carousel-img-1.png",
+	`/carouselImages/carousel-img-1.png`,
 	"/carouselImages/carousel-img-2.png",
 	"/carouselImages/carousel-img-3.png",
 	"/carouselImages/carousel-img-4.jpg",
