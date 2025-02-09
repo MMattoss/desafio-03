@@ -49,7 +49,7 @@ const Login = () => {
 							</button>
 						</div>
 						<div className="divider">Or</div>
-						<div className="flex items-center justify-center gap-4 mb-4">
+						<div className="flex items-center justify-center gap-10 mb-4">
 							<button className="btn rounded-full border drop-shadow-lg flex items-center justify-center">
                 <img src={googleIcon} alt="Google" className="w-6 h-6" />
               </button>
@@ -57,10 +57,8 @@ const Login = () => {
                 <img src={facebookLoginIcon} alt="Facebook" className="w-6 h-6"/>
               </button>
 						</div>
-            <div className="text-center link">
-              <Link to={'/register'}>
-                Don't have an account?
-              </Link>
+            <div className="text-center ">
+              Don't have an account? <Link className="link" to={'/signup'}>Login</Link>
             </div>
 					</form>
 				</div>
