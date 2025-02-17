@@ -1,2 +1,2 @@
 export const imgBucketBaseUrl = "";
-export const dbApiBaseUrl = ""
+export const dbApiBaseUrl = "/"
