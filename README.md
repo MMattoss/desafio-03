@@ -1,50 +1,36 @@
-# React + TypeScript + Vite
+# Furniro
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Furniro is a furniture storefront I built as the third challenge during my scholarship at Compass UOL. My main goal was to put what I had learned about React and TypeScript into practice and gain hands-on experience deploying a web application. I originally hosted the site on an Amazon EC2 instance and stored the image assets in an Amazon S3 bucket.
 
-Currently, two official plugins are available:
+[Original Furniro design in Figma](https://www.figma.com/design/E1F9AbyIRppkO2Ro1oP2tj/Desafio-3?node-id=0-1&p=f)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Features
 
-## Expanding the ESLint configuration
+- Home page with featured products and an image carousel
+- Product catalog with pagination
+- Shopping cart with quantity controls
+- Sign-in and sign-up with Clerk, plus a protected checkout page
 
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
+The app uses React, TypeScript, and Vite, with React Router for navigation, Redux Toolkit for cart state, and Tailwind CSS and daisyUI for styling.
 
-- Configure the top-level `parserOptions` property like this:
+## Run locally
 
-```js
-export default tseslint.config({
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+1. Install dependencies with `npm ci`.
+2. Create a `.env.local` file in the project root and set `VITE_CLERK_PUBLISHABLE_KEY` to the publishable key from your Clerk application.
+
+   ```dotenv
+   VITE_CLERK_PUBLISHABLE_KEY=your_clerk_publishable_key
+   ```
+
+3. Run `npm run dev` and open the local URL printed by Vite.
+
+This version bundles the available images from `src/assets`. The app requests `/products` from the current origin and falls back to the eight products in `products.json` if the request fails. To use a separate catalog API, set `VITE_PRODUCTS_API_URL` to its HTTPS base URL in `.env.local`.
+
+## Build and preview
+
+```sh
+npm run build
+npm run preview
 ```
 
-- Replace `tseslint.configs.recommended` to `tseslint.configs.recommendedTypeChecked` or `tseslint.configs.strictTypeChecked`
-- Optionally add `...tseslint.configs.stylisticTypeChecked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and update the config:
-
-```js
-// eslint.config.js
-import react from 'eslint-plugin-react'
-
-export default tseslint.config({
-  // Set the react version
-  settings: { react: { version: '18.3' } },
-  plugins: {
-    // Add the react plugin
-    react,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended rules
-    ...react.configs.recommended.rules,
-    ...react.configs['jsx-runtime'].rules,
-  },
-})
-```
+The production build is generated in `dist/`. Run `npm run lint` to check the source.

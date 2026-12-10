@@ -1,5 +1,8 @@
 import { useEffect } from "react";
-import { imgBucketBaseUrl } from "../../utils/baseUrls";
+import mosaic from "../../assets/mosaic.png";
+import diningImage from "../../assets/category-dining.png";
+import livingRoomImage from "../../assets/category-living-room.png";
+import bathroomImage from "../../assets/category-bathroom.png";
 import Carousel from "./components/Carousel";
 import ProductsGrid from "../../components/ProductsGrid";
 import { useClerk } from "@clerk/clerk-react";
@@ -17,7 +20,7 @@ const Home = () => {
 			<section
 				id="hero"
 				style={{
-					backgroundImage: `url(${imgBucketBaseUrl}/homeImages/hero-bg.png)`,
+					backgroundImage: `url(${mosaic})`,
 				}}
 				className={`bg-no-repeat bg-cover bg-center h-[712px] flex items-center justify-end pr-[18px]`}
 			>
@@ -56,7 +59,7 @@ const Home = () => {
 					<div className="flex gap-5">
 						<div>
 							<img
-								src={`${imgBucketBaseUrl}/homeImages/category-dining.png`}
+								src={diningImage}
 								alt="Dining table"
 								className="mb-[30px] rounded"
 							/>
@@ -66,7 +69,7 @@ const Home = () => {
 						</div>
 						<div>
 							<img
-								src={`${imgBucketBaseUrl}/homeImages/category-living-room.png`}
+								src={livingRoomImage}
 								alt="Living room"
 								className="mb-[30px] rounded"
 							/>
@@ -76,7 +79,7 @@ const Home = () => {
 						</div>
 						<div>
 							<img
-								src={`${imgBucketBaseUrl}/homeImages/category-bathroom.png`}
+								src={bathroomImage}
 								alt="Bathroom"
 								className="mb-[30px] rounded"
 							/>
@@ -140,7 +143,7 @@ const Home = () => {
 					</h1>
 				</header>
 				<img
-					src={`${imgBucketBaseUrl}/homeImages/mosaic.png`}
+					src={mosaic}
 					alt=""
 					className="min-w-[1800px] absolute top-1/2 left-1/2 translate-x-[-50%] translate-y-[-50%]"
 				/>

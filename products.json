@@ -1,0 +1,98 @@
+[
+  {
+    "id": "syltherine",
+    "title": "Syltherine",
+    "description": "Stylish cafe chair",
+    "currency": "IDR",
+    "price": 3500000,
+    "salePrice": 2500000,
+    "hasDiscount": true,
+    "discount": 30,
+    "isNew": false,
+    "thumbnailUrl": "product-1.png"
+  },
+  {
+    "id": "leviosa",
+    "title": "Leviosa",
+    "description": "Stylish cafe chair",
+    "currency": "IDR",
+    "price": 2500000,
+    "salePrice": null,
+    "hasDiscount": false,
+    "discount": 0,
+    "isNew": false,
+    "thumbnailUrl": "product-2.png"
+  },
+  {
+    "id": "lolito",
+    "title": "Lolito",
+    "description": "Luxury big sofa",
+    "currency": "IDR",
+    "price": 14000000,
+    "salePrice": 7000000,
+    "hasDiscount": true,
+    "discount": 50,
+    "isNew": false,
+    "thumbnailUrl": "product-3.png"
+  },
+  {
+    "id": "respira",
+    "title": "Respira",
+    "description": "Outdoor bar table and stool",
+    "currency": "IDR",
+    "price": 500000,
+    "salePrice": null,
+    "hasDiscount": false,
+    "discount": 0,
+    "isNew": true,
+    "thumbnailUrl": "product-4.png"
+  },
+  {
+    "id": "grifo",
+    "title": "Grifo",
+    "description": "Night lamp",
+    "currency": "IDR",
+    "price": 1500000,
+    "salePrice": null,
+    "hasDiscount": false,
+    "discount": 0,
+    "isNew": false,
+    "thumbnailUrl": "product-5.png"
+  },
+  {
+    "id": "muggo",
+    "title": "Muggo",
+    "description": "Small mug",
+    "currency": "IDR",
+    "price": 150000,
+    "salePrice": null,
+    "hasDiscount": false,
+    "discount": 0,
+    "isNew": true,
+    "thumbnailUrl": "product-6.png"
+  },
+  {
+    "id": "pingky",
+    "title": "Pingky",
+    "description": "Cute bed set",
+    "currency": "IDR",
+    "price": 14000000,
+    "salePrice": 7000000,
+    "hasDiscount": true,
+    "discount": 50,
+    "isNew": false,
+    "thumbnailUrl": "product-7.png"
+  },
+  {
+    "id": "potty",
+    "title": "Potty",
+    "description": "Minimalist flower pot",
+    "currency": "IDR",
+    "price": 500000,
+    "salePrice": null,
+    "hasDiscount": false,
+    "discount": 0,
+    "isNew": true,
+    "thumbnailUrl": "product-8.png"
+  }
+]

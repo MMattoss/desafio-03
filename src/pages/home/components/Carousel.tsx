@@ -1,13 +1,11 @@
 import { useState } from "react";
 import arrow from "../../../assets/Right 24px.svg";
 import animation from "./carousel.module.css";
-import { imgBucketBaseUrl } from "../../../utils/baseUrls";
+import carouselImage1 from "../../../assets/carousel-1.png";
+import carouselImage2 from "../../../assets/carousel-2.png";
+import carouselImage3 from "../../../assets/carousel-3.png";
 
-const initialImages = [
-	`${imgBucketBaseUrl}/carouselImages/carousel-img-1.png`,
-`${imgBucketBaseUrl}/carouselImages/carousel-img-2.png`,
-`${imgBucketBaseUrl}/carouselImages/carousel-img-3.png`,
-`${imgBucketBaseUrl}/carouselImages/carousel-img-4.jpg`,];
+const initialImages = [carouselImage1, carouselImage2, carouselImage3];
 
 const Carousel = () => {
 	const [images, setImages] = useState(initialImages);
@@ -71,7 +69,7 @@ const Carousel = () => {
 };
 
 type CarouselItemProp = {
-	src: string;
+	src?: string;
 	isActive: boolean;
 };
 
@@ -83,7 +81,7 @@ const CarouselItem = ({ src, isActive }: CarouselItemProp) => {
 					? "w-[404px] h-[582px] transition-[height] duration-500"
 					: ""
 			}`}
-			style={{ backgroundImage: `url(${src})` }}
+			style={{ backgroundImage: src ? `url(${src})` : undefined }}
 		>
 			<div className="absolute bottom-6 left-6 flex items-end">
 				<article className="bg-white bg-opacity-75 pt-16 pl-8 pb-8 pr-4">

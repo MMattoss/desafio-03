@@ -1,2 +1,1 @@
-export const imgBucketBaseUrl = "";
-export const dbApiBaseUrl = "/"
+export const dbApiBaseUrl = import.meta.env.VITE_PRODUCTS_API_URL?.replace(/\/+$/, "") ?? "";

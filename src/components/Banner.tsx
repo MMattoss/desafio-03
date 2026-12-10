@@ -1,4 +1,9 @@
-import { imgBucketBaseUrl } from "../utils/baseUrls";
+import logo from "../assets/logo.png";
+
+const bannerBackground = import.meta.glob<string>("../assets/banner-1.png", {
+	eager: true,
+	import: "default",
+})["../assets/banner-1.png"];
 
 type BannerProps = {
 	route: string;
@@ -11,13 +16,13 @@ const Banner = ({ route }: BannerProps) => {
 		>
 			<div
 				style={{
-					backgroundImage: `url(${imgBucketBaseUrl}/banner-1.png)`,
+					backgroundImage: bannerBackground ? `url(${bannerBackground})` : undefined,
 				}}
 				className="w-full h-full absolute top-0 left-0 z-[-1] bg-cover bg-center bg-no-repeat "
 			></div>
 			<div className="flex flex-col items-center justify-center">
 				<img
-					src={`${imgBucketBaseUrl}/homeImages/logo.png`}
+					src={logo}
 					alt="Furniro logo"
 				/>
 				<h1 className="text-5xl text-black font-medium capitalize mb-3">

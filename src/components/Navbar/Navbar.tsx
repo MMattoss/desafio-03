@@ -1,7 +1,7 @@
 import loginIcon from "../../assets/login-icon.svg";
 import cartIcon from "../../assets/cart-icon.svg";
 import { NavLink } from "react-router";
-import { imgBucketBaseUrl } from "../../utils/baseUrls";
+import logo from "../../assets/logo.png";
 import { SignedIn, SignedOut, useClerk } from "@clerk/clerk-react";
 import { useState } from "react";
 import ShoppingCartOverlay from "./ShoppingCartOverlay";
@@ -21,7 +21,7 @@ const Navbar = () => {
 		<header className="flex justify-between items-center py-[30px] pl-14 pr-24 relative">
 			<div className="flex items-center">
 				<img
-					src={`${imgBucketBaseUrl}/homeImages/logo.png`}
+					src={logo}
 					alt="Logo"
 					className="mr-1"
 				/>
