@@ -8,29 +8,47 @@ Furniro is a furniture storefront I built as the third challenge during my schol
 
 - Home page with featured products and an image carousel
 - Product catalog with pagination
-- Shopping cart with quantity controls
+- Shopping cart with quantity controls and calculated totals
 - Sign-in and sign-up with Clerk, plus a protected checkout page
+- Checkout form with a Zod validation schema and postal-code-based address lookup
 
-The app uses React, TypeScript, and Vite, with React Router for navigation, Redux Toolkit for cart state, and Tailwind CSS and daisyUI for styling.
+The app uses React, TypeScript, and Vite, with React Router for navigation, Redux Toolkit for cart state, React Hook Form and Zod for form handling, and Tailwind CSS and daisyUI for styling.
 
 ## Run locally
 
-1. Install dependencies with `npm ci`.
-2. Create a `.env.local` file in the project root and set `VITE_CLERK_PUBLISHABLE_KEY` to the publishable key from your Clerk application.
+You need Node.js and npm, plus a Clerk application with a valid publishable key.
 
-   ```dotenv
-   VITE_CLERK_PUBLISHABLE_KEY=your_clerk_publishable_key
-   ```
+```sh
+npm ci
+cp .env.example .env.local
+```
 
-3. Run `npm run dev` and open the local URL printed by Vite.
+Edit `.env.local` and replace the placeholder for `VITE_CLERK_PUBLISHABLE_KEY` with your Clerk publishable key. Keep `VITE_PRODUCTS_API_URL` empty unless you have a compatible catalog API.
 
-This version bundles the available images from `src/assets`. The app requests `/products` from the current origin and falls back to the eight products in `products.json` if the request fails. To use a separate catalog API, set `VITE_PRODUCTS_API_URL` to its HTTPS base URL in `.env.local`.
+```sh
+npm run dev
+```
+
+Open the local URL printed by Vite.
+
+Only public client-side configuration belongs in Vite's `VITE_*` variables; never put private API keys or server secrets in them.
+
+## Product data and assets
+
+This version bundles the available images from `src/assets`. The app requests `/products` from the current origin and falls back to the eight products in `products.json` if the request fails or does not return a product array. Requests time out after five seconds.
+
+To use a separate catalog API, set `VITE_PRODUCTS_API_URL` to its HTTPS base URL in `.env.local`. The original AWS infrastructure is not required for the bundled catalog. Clerk configuration is still required to start the application.
 
 ## Build and preview
 
 ```sh
 npm run build
 npm run preview
+npm run lint
 ```
 
-The production build is generated in `dist/`. Run `npm run lint` to check the source.
+The production build is generated in `dist/`. For static hosting, configure the required Clerk environment variable before building and serve the contents of `dist/`. Because the application uses React Router's BrowserRouter, configure the host to serve `index.html` for client-side routes such as `/shop` and `/checkout`, while preserving actual asset files and any configured API routes. Verify direct navigation and page refreshes on the chosen host.
+
+## Scope and limitations
+
+This is a historical frontend portfolio project, not a production commerce service. The checkout demonstrates a billing and payment-selection interface; actual payment processing, order persistence and fulfillment are outside its scope. The bundled catalog is a small demonstration dataset, and the original AWS deployment is historical rather than a requirement of this version.
